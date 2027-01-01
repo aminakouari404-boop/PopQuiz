@@ -1,8 +1,8 @@
 # PopQuiz
 
-PopQuiz is a .NET 8 WPF application that runs in the Windows notification area and periodically displays a multiple-choice question. The project is configured to produce a self-contained, single-file Windows x64 executable.
+PopQuiz is a .NET 8 WPF application that runs in the Windows notification area and periodically displays questions. It supports standard `.pquiz` / `.json` packs and optional `.pcfg` behavior profiles.
 
-For the full user guide and quiz pack format, see [INSTRUCTIONS.md](INSTRUCTIONS.md).
+For the full user guide, `.pquiz` / `.pcfg` formats, UI features, and examples, see [DOCUMENTATION.md](DOCUMENTATION.md).
 
 ## How it works
 
@@ -60,6 +60,16 @@ dotnet publish .\PopQuiz.csproj -c Release -r win-x64 --self-contained true /p:P
 ```
 
 The published executable is at `bin\Release\net8.0-windows\win-x64\publish\PopQuiz.exe`. `default.pquiz` is copied into the publish folder and can be edited or replaced with your own packs. To publish for another Windows architecture, change the runtime (for example, `win-arm64`) in the command and in the project's `RuntimeIdentifier`.
+
+## Build the Windows installer
+
+Install Inno Setup 6, then run this from the repository root in PowerShell:
+
+```powershell
+.\installer\Build-Installer.cmd
+```
+
+The script publishes the self-contained `win-x64` app and creates `installer\output\PopQuiz-Setup.exe`. The installer is per-user (no administrator prompt), adds PopQuiz to the Start menu and Windows' installed-apps list, and offers an optional desktop shortcut.
 
 ## Known limitations
 

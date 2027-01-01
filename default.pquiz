@@ -1,0 +1,27 @@
+{
+  "packName": "Pack de démonstration",
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "math-001",
+      "category": "Maths",
+      "question": "Combien vaut 7 × 8 ?",
+      "choices": ["54", "56", "64", "48"],
+      "correctIndex": 1
+    },
+    {
+      "id": "nsi-001",
+      "category": "NSI",
+      "question": "Quelle structure suit le principe LIFO ?",
+      "choices": ["Une file", "Une pile", "Un graphe", "Une table de hachage"],
+      "correctIndex": 1
+    },
+    {
+      "id": "japonais-001",
+      "category": "Japonais",
+      "question": "Que signifie « 水 » (mizu) ?",
+      "choices": ["Feu", "Vent", "Eau", "Montagne"],
+      "correctIndex": 2
+    }
+  ]
+}

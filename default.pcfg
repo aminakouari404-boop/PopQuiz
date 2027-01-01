@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "profiles": {
+    "Maths": {
+      "answerMode": "mcq_only",
+      "directionMode": "forward_only",
+      "scheduler": {
+        "mode": "weighted_coverage",
+        "coveragePenalty": 0.5,
+        "resetOnComplete": true
+      }
+    },
+    "Langues": {
+      "answerMode": "adaptive_writing",
+      "writingStreakThreshold": 3,
+      "resetStreakOnWrong": true,
+      "typoTolerance": {
+        "enabled": true,
+        "mode": "adaptive_by_length",
+        "algorithm": "damerau_levenshtein",
+        "ignoreAccents": true,
+        "caseInsensitive": true,
+        "germanFoldings": true,
+        "brackets": [
+          { "maxLength": 3, "maxEdits": 0 },
+          { "maxLength": 8, "maxEdits": 1 },
+          { "maxLength": 14, "maxEdits": 2 },
+          { "maxLength": null, "maxEdits": 3 }
+        ],
+        "showCorrectionOnTypo": true
+      },
+      "directionMode": "bidirectional",
+      "generateReverse": true,
+      "scheduler": {
+        "mode": "weighted_coverage_with_transitions",
+        "coveragePenalty": 0.5,
+        "transitionBoost": 0.2,
+        "transitionCap": 0.5,
+        "resetOnComplete": true
+      }
+    }
+  }
+}
