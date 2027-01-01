@@ -1,0 +1,101 @@
+<Window x:Class="PopQuiz.Views.PackBrowserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Parcourir les packs | PopQuiz"
+        Width="650"
+        Height="520"
+        MinWidth="580"
+        MinHeight="440"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="#FF10151D"
+        Foreground="#FFF2F4F7"
+        FontFamily="Segoe UI"
+        ShowInTaskbar="True"
+        Loaded="OnLoaded">
+  <Window.Resources>
+    <Style x:Key="BrowserButton" TargetType="Button">
+      <Setter Property="Height" Value="36" />
+      <Setter Property="Padding" Value="13,0" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <DataTemplate x:Key="FileItemTemplate">
+      <Grid Margin="3,2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="26" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Glyph}" Foreground="{Binding GlyphBrush}" FontSize="14" VerticalAlignment="Center" HorizontalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="#FFE0E6EC" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        <TextBlock Grid.Column="2" Text="{Binding KindLabel}" Foreground="#FF82909E" FontSize="10" VerticalAlignment="Center" Margin="12,0,8,0" />
+      </Grid>
+    </DataTemplate>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Padding" Value="7,5" />
+      <Setter Property="Margin" Value="0,1" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+              <ContentPresenter />
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="ItemBorder" Property="Background" Value="#FF263B42" />
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ItemBorder" Property="Background" Value="#FF202C35" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,18">
+      <TextBlock Text="BIBLIOTHÈQUE DE PACKS" Foreground="#FF81DCCF" FontSize="10" FontWeight="Bold" />
+      <TextBlock Text="Choisir un fichier" FontSize="21" FontWeight="SemiBold" Margin="0,4,0,0" />
+    </StackPanel>
+    <Grid Grid.Row="1" Margin="0,0,0,12">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Button Content="↑" Click="Up_Click" Style="{StaticResource BrowserButton}" Background="#FF202832" BorderBrush="#FF34414D" Foreground="#FFD4DBE3" Width="38" Padding="0" ToolTip="Dossier parent" />
+      <TextBox x:Name="PathBox" Grid.Column="1" Margin="9,0,0,0" Height="36" VerticalContentAlignment="Center" Padding="10,0" Background="#FF171E28" Foreground="#FFDCE3EA" BorderBrush="#FF34414D" BorderThickness="1" FontSize="11" KeyDown="PathBox_KeyDown" />
+    </Grid>
+    <Border Grid.Row="2" Background="#FF171E28" BorderBrush="#FF303C48" BorderThickness="1" CornerRadius="9" Padding="8">
+      <Grid>
+        <ListBox x:Name="ItemsList" Background="Transparent" BorderThickness="0" Foreground="#FFE0E6EC" ItemTemplate="{StaticResource FileItemTemplate}" SelectionChanged="ItemsList_SelectionChanged" MouseDoubleClick="ItemsList_MouseDoubleClick" />
+        <TextBlock x:Name="EmptyText" Text="Aucun dossier ni fichier .json/.pquiz dans ce dossier." Foreground="#FF82909E" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="20" IsHitTestVisible="False" Visibility="Collapsed" />
+      </Grid>
+    </Border>
+    <DockPanel Grid.Row="3" Margin="0,14,0,0" LastChildFill="False">
+      <TextBlock x:Name="StatusText" Text="Double-clique un dossier pour l’ouvrir." Foreground="#FF8794A3" FontSize="10" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Width="300" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Annuler" Click="Cancel_Click" Style="{StaticResource BrowserButton}" Background="#FF202832" BorderBrush="#FF34414D" Foreground="#FFD4DBE3" Margin="0,0,8,0" />
+        <Button x:Name="ChooseButton" Content="Choisir ce pack" Click="Choose_Click" Style="{StaticResource BrowserButton}" Background="#FF71D9C6" BorderBrush="#FF71D9C6" Foreground="#FF10201D" IsEnabled="False" />
+      </StackPanel>
+    </DockPanel>
+  </Grid>
+</Window>

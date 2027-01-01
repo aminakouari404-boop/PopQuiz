@@ -1,0 +1,103 @@
+<Window x:Class="PopQuiz.Views.PcfgEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Créateur de fichier .pcfg"
+        Width="980" Height="680" MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Background="#FF10151D" Foreground="#FFF2F4F7" FontFamily="Segoe UI">
+  <Grid Margin="16">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="0,0,0,12">
+      <TextBlock Text="Preset :" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <ComboBox x:Name="PresetCombo" Width="170" SelectionChanged="PresetChanged">
+        <ComboBoxItem Content="QCM pur"/>
+        <ComboBoxItem Content="Langues"/>
+        <ComboBoxItem Content="Maths"/>
+        <ComboBoxItem Content="Repartir de zéro"/>
+      </ComboBox>
+      <Button Content="Ouvrir..." Margin="12,0,0,0" Width="90" Click="Open_Click"/>
+      <TextBlock x:Name="StatusText" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="#FF9DE8D8"/>
+    </StackPanel>
+    <Border Grid.Row="1" Grid.Column="0" Background="#FF171E28" BorderBrush="#FF303C48" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,12,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+          <Button Content="Ajouter" Width="70" Click="AddProfile_Click"/>
+          <Button Content="Dupliquer" Width="75" Margin="6,0,0,0" Click="DuplicateProfile_Click"/>
+          <Button Content="Supprimer" Width="82" Margin="6,0,0,0" Click="DeleteProfile_Click"/>
+        </StackPanel>
+        <ListBox x:Name="ProfileList" SelectionChanged="ProfileSelected"/>
+      </DockPanel>
+    </Border>
+    <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <Border Background="#FF171E28" BorderBrush="#FF303C48" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+          <Grid>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <TextBlock Text="Nom du profil (type)"/><TextBox x:Name="ProfileName" Grid.Column="1" TextChanged="FieldChanged"/>
+          </Grid>
+        </Border>
+        <Border Background="#FF171E28" BorderBrush="#FF303C48" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+          <StackPanel>
+            <TextBlock Text="Réponse" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Mode"/><ComboBox x:Name="AnswerMode" Grid.Column="1" SelectionChanged="FieldChanged">
+                <ComboBoxItem Content="mcq_only"/><ComboBoxItem Content="adaptive_writing"/><ComboBoxItem Content="writing_only"/>
+              </ComboBox>
+            </Grid>
+            <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Seuil streak"/><TextBox x:Name="StreakThreshold" Grid.Column="1" TextChanged="FieldChanged"/>
+            </Grid>
+            <CheckBox x:Name="ResetStreak" Content="Réinitialiser le streak sur erreur" Margin="180,8,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+          </StackPanel>
+        </Border>
+        <Border Background="#FF171E28" BorderBrush="#FF303C48" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+          <StackPanel>
+            <TextBlock Text="Direction et planificateur" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Direction"/><ComboBox x:Name="DirectionMode" Grid.Column="1" SelectionChanged="FieldChanged">
+                <ComboBoxItem Content="forward_only"/><ComboBoxItem Content="bidirectional"/>
+              </ComboBox>
+            </Grid>
+            <CheckBox x:Name="GenerateReverse" Content="Générer une inversion automatique" Margin="180,8,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+            <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Pénalité couverture"/><TextBox x:Name="CoveragePenalty" Grid.Column="1" TextChanged="FieldChanged"/>
+            </Grid>
+            <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Bonus transition"/><TextBox x:Name="TransitionBoost" Grid.Column="1" TextChanged="FieldChanged"/>
+            </Grid>
+            <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <TextBlock Text="Plafond transition"/><TextBox x:Name="TransitionCap" Grid.Column="1" TextChanged="FieldChanged"/>
+            </Grid>
+            <CheckBox x:Name="ResetCycle" Content="Rééquilibrer en fin de cycle" Margin="180,8,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+          </StackPanel>
+        </Border>
+        <Border Background="#FF171E28" BorderBrush="#FF303C48" BorderThickness="1" CornerRadius="8" Padding="12">
+          <StackPanel>
+            <TextBlock Text="Tolérance aux fautes" FontWeight="SemiBold" Margin="0,0,0,8"/>
+            <CheckBox x:Name="TypoEnabled" Content="Activer" Checked="FieldChanged" Unchecked="FieldChanged"/>
+            <CheckBox x:Name="IgnoreAccents" Content="Ignorer les accents" Margin="0,6,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+            <CheckBox x:Name="CaseInsensitive" Content="Insensible à la casse" Margin="0,6,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+            <CheckBox x:Name="GermanFoldings" Content="Doublesments allemands (ß, ä, ö, ü)" Margin="0,6,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+            <CheckBox x:Name="ShowCorrection" Content="Afficher la correction exacte" Margin="0,6,0,0" Checked="FieldChanged" Unchecked="FieldChanged"/>
+            <TextBlock Text="Paliers (maxLength / maxEdits), un par ligne" Margin="0,8,0,4"/>
+            <TextBox x:Name="BracketsText" Height="80" AcceptsReturn="True" TextChanged="FieldChanged"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Text="Aperçu JSON" FontSize="16" FontWeight="SemiBold" Margin="0,12,0,6"/>
+        <TextBox x:Name="JsonPreview" Height="220" FontFamily="Consolas" AcceptsReturn="True" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+      </StackPanel>
+    </ScrollViewer>
+    <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0" LastChildFill="False">
+      <TextBlock x:Name="ValidationText" Foreground="#FF9DE8D8" VerticalAlignment="Center"/>
+      <Button DockPanel.Dock="Right" Content="Enregistrer..." Width="120" Height="36" Click="Save_Click"/>
+    </DockPanel>
+  </Grid>
+</Window>
